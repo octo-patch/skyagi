@@ -103,10 +103,36 @@ class OpenAIGPT3_5TextDavinci003Settings(ModelSettings):
     embedding = EmbeddingSettings(type="openaiembeddings")
 
 
+class MiniMaxM27Settings(ModelSettings):
+    type = "minimax-m2.7"
+    llm = LLMSettings(
+        type="chatopenai",
+        model="MiniMax-M2.7",
+        max_tokens=1500,
+        openai_api_base="https://api.minimax.io/v1",
+        temperature=0.7,
+    )
+    embedding = EmbeddingSettings(type="openaiembeddings")
+
+
+class MiniMaxM27HighspeedSettings(ModelSettings):
+    type = "minimax-m2.7-highspeed"
+    llm = LLMSettings(
+        type="chatopenai",
+        model="MiniMax-M2.7-highspeed",
+        max_tokens=1500,
+        openai_api_base="https://api.minimax.io/v1",
+        temperature=0.7,
+    )
+    embedding = EmbeddingSettings(type="openaiembeddings")
+
+
 # ------------------------- Model settings registry ------------------------ #
 model_setting_type_to_cls_dict: Dict[str, Type[ModelSettings]] = {
     "openai-gpt-3.5-turbo": OpenAIGPT3_5TurboSettings,
     "openai-gpt-3.5-text-davinci-003": OpenAIGPT3_5TextDavinci003Settings,
+    "minimax-m2.7": MiniMaxM27Settings,
+    "minimax-m2.7-highspeed": MiniMaxM27HighspeedSettings,
 }
 
 

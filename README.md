@@ -41,6 +41,20 @@ skyagi
 OPENAI_API_KEY="..." skyagi
 ```
 
+You can also use [MiniMax](https://platform.minimaxi.com) models (MiniMax-M2.7, MiniMax-M2.7-highspeed) via its OpenAI-compatible API:
+
+```sh
+export MINIMAX_API_KEY="..."
+skyagi
+# Select minimax-m2.7 or minimax-m2.7-highspeed when prompted
+```
+
+Or configure the token via CLI:
+
+```sh
+skyagi config minimax
+```
+
 For example if the OpenAI key is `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`, then the exact command would be the following
 
 ```sh

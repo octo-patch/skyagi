@@ -52,3 +52,21 @@ def load_discord_token() -> str:
         return ""
     config_file = Path(config_dir, "config.json")
     return load_json_value(config_file, "discord_token", "")
+
+
+def set_minimax_token(token: str):
+    config_dir = Path(Path.home(), ".skyagi")
+    if not config_dir.exists():
+        config_dir.mkdir(parents=True)
+    config_file = Path(config_dir, "config.json")
+    set_json_value(config_file, "minimax_token", token)
+
+
+def load_minimax_token() -> str:
+    if "MINIMAX_API_KEY" in os.environ:
+        return os.environ["MINIMAX_API_KEY"]
+    config_dir = Path(Path.home(), ".skyagi")
+    if not config_dir.exists():
+        return ""
+    config_file = Path(config_dir, "config.json")
+    return load_json_value(config_file, "minimax_token", "")

@@ -67,6 +67,21 @@ def config_discord():
     console.print("Discord Key is Configured Successfully!", style="green")
 
 
+@config_cli.command("minimax")
+def config_minimax():
+    """
+    Configure MiniMax API token
+    """
+    token = Prompt.ask("Enter your MiniMax API token").strip()
+    verify_resp = util.verify_minimax_token(token)
+    if verify_resp != "OK":
+        console.print("[Error] MiniMax Token is invalid", style="red")
+        console.print(verify_resp)
+        return
+    config.set_minimax_token(token)
+    console.print("MiniMax Key is Configured Successfully!", style="green")
+
+
 @config_cli.callback(invoke_without_command=True)
 def config_main(ctx: typer.Context):
     """
@@ -103,6 +118,15 @@ def config_main(ctx: typer.Context):
     else:
         console.print("Discord Token not configured yet!", style="red")
         console.print("To config Discord token: [yellow]skyagi config discord[/yellow]")
+
+    if config.load_minimax_token():
+        console.print("MiniMax Token is configured, good job!", style="green")
+    else:
+        console.print(
+            "MiniMax Token not configured yet! This is needed if you want to use MiniMax models",
+            style="red",
+        )
+        console.print("To config MiniMax token: [yellow]skyagi config minimax[/yellow]")
 
 
 cli.add_typer(config_cli, name="config")
@@ -180,6 +204,18 @@ def run():
     openai_key = config.load_openai_token()
     if os.getenv("OPENAI_API_KEY") is None:
         os.environ["OPENAI_API_KEY"] = openai_key
+
+    # Inject MiniMax API key when a MiniMax model is selected
+    if answers["llm-model"].startswith("minimax-"):
+        minimax_key = config.load_minimax_token()
+        if minimax_key:
+            settings.model.llm.openai_api_key = minimax_key
+        else:
+            console.print(
+                "MiniMax API key not found. Set MINIMAX_API_KEY env var or run: skyagi config minimax",
+                style="red",
+            )
+            return
 
     # Model initialization verification
     res = util.verify_model_initialization(settings)

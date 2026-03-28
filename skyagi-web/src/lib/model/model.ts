@@ -4,6 +4,7 @@ import { OpenAIEmbeddings } from "langchain/embeddings/openai";
 
 export enum ModelProvider {
     OpenAI = 'OpenAI',
+    MiniMax = 'MiniMax',
     ModelZ = 'ModelZ'
 }
 
@@ -130,6 +131,45 @@ export const providerTemplates: {
                         configuration: {
                             // NOTE: This should be given by user
                             basePath: ""
+                        }
+                    }
+                }
+            ]
+        }
+    },
+    [ModelProvider.MiniMax]: {
+        enabled: true,
+        provider: ModelProvider.MiniMax,
+        models: {
+            llms: [
+                {
+                    // MiniMax OpenAI-compatible API: https://platform.minimaxi.com
+                    type: LLMType.ChatOpenAI,
+                    provider: ModelProvider.MiniMax,
+                    name: 'minimax-m2.7',
+                    args: {
+                        modelName: 'MiniMax-M2.7',
+                        maxTokens: 1500,
+                        temperature: 0.7,
+                        // NOTE: This should be given by user
+                        openAIApiKey: "",
+                        configuration: {
+                            basePath: "https://api.minimax.io/v1"
+                        }
+                    }
+                },
+                {
+                    type: LLMType.ChatOpenAI,
+                    provider: ModelProvider.MiniMax,
+                    name: 'minimax-m2.7-highspeed',
+                    args: {
+                        modelName: 'MiniMax-M2.7-highspeed',
+                        maxTokens: 1500,
+                        temperature: 0.7,
+                        // NOTE: This should be given by user
+                        openAIApiKey: "",
+                        configuration: {
+                            basePath: "https://api.minimax.io/v1"
                         }
                     }
                 }

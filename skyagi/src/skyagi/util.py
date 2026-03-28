@@ -44,6 +44,12 @@ def verify_pinecone_token(token: str) -> str:
     return "OK"
 
 
+def verify_minimax_token(token: str) -> str:
+    if not token or not token.strip():
+        return "MiniMax API key is empty"
+    return "OK"
+
+
 def verify_discord_token(token: str) -> str:
     return "OK"
 
